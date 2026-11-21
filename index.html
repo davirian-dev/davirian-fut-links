@@ -165,6 +165,17 @@
           pointer-events: none;
       }
   </style>
+  <link rel="canonical" href="https://davirian-fut-links.vercel.app/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Davirian Fut Links",
+    "url": "https://davirian-fut-links.vercel.app/",
+    "description": "Links oficiais de futebol, jogadas e parcerias de Davi.",
+    "inLanguage": "pt-BR"
+  }
+  </script>
 </head>
 <body class="flex flex-col items-center justify-between px-4 py-8 sm:py-12 min-h-screen">
 
@@ -192,7 +203,7 @@
         <div class="flex flex-col items-center text-center mb-3">
             <div class="relative mb-3">
                 <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-emerald-400/80 p-1 gold-ring bg-stadium-card">
-                    <img src="./assets/avatar_fut.jpg" alt="Davi Rian Futebol" class="w-full h-full object-cover rounded-full">
+                    <img src="./assets/avatar_fut.webp" alt="Davi Rian Futebol" class="w-full h-full object-cover rounded-full">
                 </div>
                 <div class="absolute -bottom-1 -right-1 bg-amber-500 border-2 border-stadium-dark p-1.5 rounded-full text-black shadow-lg font-bold" title="Camisa 10 Oficial">
                     ⚽
@@ -359,16 +370,59 @@
 
         </div>
 
-        <!-- Banner Visual com Vídeo Real de Freestyle e Jogadas -->
-        <div class="w-full rounded-2xl overflow-hidden border border-stadium-border mb-8 relative group aspect-video sm:aspect-[16/10] bg-black">
-            <video autoplay loop muted playsinline preload="metadata" poster="./assets/davi_camisa10.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                <source src="./assets/videos/davi_fut_freestyle.mp4" type="video/mp4">
-                <img src="./assets/davi_camisa10.jpg" alt="Davi Rian Futebol #10" class="w-full h-full object-cover">
-            </video>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06120E] via-transparent to-transparent pointer-events-none"></div>
-            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-bold text-white pointer-events-none">
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 pulse-match animate-pulse"></span> Freestyle & Resenha em Vídeo</span>
-                <span class="text-amber-300 font-mono text-[11px]">Davi Rian #10</span>
+        <!-- Padrão Profitize: Athlete Skills & Highlight Card com KPIs de Desempenho -->
+        <div class="w-full rounded-3xl overflow-hidden border border-emerald-500/30 bg-[#0B1E17] p-3 sm:p-4 mb-8 shadow-[0_0_35px_rgba(16,185,129,0.15)] select-none group">
+            <div id="fut-video-container" role="button" tabindex="0" aria-label="Reproduzir ou pausar vídeo de lances e freestyle" class="relative w-full aspect-video sm:aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                <video id="fut-video-player" autoplay loop muted playsinline preload="metadata" poster="./assets/davi_camisa10.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <source src="./assets/videos/davi_fut_freestyle.mp4" type="video/mp4">
+                    <img src="./assets/davi_camisa10.webp" alt="Davi Rian Futebol #10" class="w-full h-full object-cover">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06120E] via-transparent to-transparent pointer-events-none"></div>
+
+                <!-- Overlay Botão Play/Pause Visual -->
+                <div id="fut-play-indicator" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-300">
+                    <div class="w-14 h-14 rounded-full bg-emerald-500/80 border border-white/30 backdrop-blur-md flex items-center justify-center text-black font-black shadow-2xl">
+                        <i id="fut-play-icon" data-lucide="play" class="w-6 h-6 ml-0.5 fill-current"></i>
+                    </div>
+                </div>
+
+                <!-- Badges de Atleta -->
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-400 text-black shadow-md flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-black animate-ping"></span>
+                    LANCES & FREESTYLE
+                </span>
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-black/75 border border-emerald-500/30 text-emerald-300 backdrop-blur-md">
+                    CAMISA 10
+                </span>
+
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs font-bold text-white pointer-events-none">
+                    <span class="flex items-center gap-1.5 text-[11px]"><span class="w-2 h-2 rounded-full bg-emerald-400 pulse-match animate-pulse"></span> Melhores Momentos</span>
+                    <span class="text-amber-300 font-mono text-[11px]">Davi Rian #10</span>
+                </div>
+            </div>
+
+            <!-- KPIs Esportivos Estilo Profitize -->
+            <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-emerald-500/20">
+                <div class="p-2 sm:p-2.5 rounded-xl bg-white/5 border border-white/5 text-center">
+                    <span class="block text-[10px] text-zinc-400 uppercase font-semibold">Gols</span>
+                    <span class="text-sm sm:text-base font-black text-amber-400 font-stadium">24</span>
+                </div>
+                <div class="p-2 sm:p-2.5 rounded-xl bg-white/5 border border-white/5 text-center">
+                    <span class="block text-[10px] text-zinc-400 uppercase font-semibold">Assistências</span>
+                    <span class="text-sm sm:text-base font-black text-white font-stadium">18</span>
+                </div>
+                <div class="p-2 sm:p-2.5 rounded-xl bg-white/5 border border-white/5 text-center">
+                    <span class="block text-[10px] text-zinc-400 uppercase font-semibold">Dribles</span>
+                    <span class="text-sm sm:text-base font-black text-emerald-400 font-stadium">92%</span>
+                </div>
+            </div>
+
+            <!-- Tags Técnicas de Freestyle -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 mt-2.5 pt-2 text-[10px] text-slate-400">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">#DribleCurto</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">#Caneta</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300">#Freestyle</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">#Finalização</span>
             </div>
         </div>
 
@@ -677,7 +731,50 @@
         function openQrModal() { document.getElementById('qr-modal').style.display = 'flex'; }
         function closeQrModal() { document.getElementById('qr-modal').style.display = 'none'; }
 
+        // Padrão Profitize: Interatividade de Play/Pause no Highlight do Atleta com Feedback Visual e Acessibilidade
+        (function initFutHighlight() {
+            const container = document.getElementById('fut-video-container');
+            const video = document.getElementById('fut-video-player');
+            const indicator = document.getElementById('fut-play-indicator');
+            const icon = document.getElementById('fut-play-icon');
+            if (!container || !video) return;
+
+            const toggle = () => {
+                if (video.paused) {
+                    video.play().then(() => {
+                        if (icon) icon.setAttribute('data-lucide', 'pause');
+                        lucide.createIcons();
+                        if (indicator) {
+                            indicator.style.opacity = '1';
+                            setTimeout(() => { indicator.style.opacity = '0'; }, 600);
+                        }
+                    }).catch(() => {});
+                } else {
+                    video.pause();
+                    if (icon) icon.setAttribute('data-lucide', 'play');
+                    lucide.createIcons();
+                    if (indicator) indicator.style.opacity = '1';
+                }
+            };
+
+            container.addEventListener('click', toggle);
+            container.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
+        })();
+
         lucide.createIcons();
     </script>
+
+    <footer style="text-align: center; margin-top: 40px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #a1a1aa;">
+      <p style="margin-bottom: 6px;">© 2026 Davirian Fut Links. Todos os direitos reservados.</p>
+      <div style="display: flex; gap: 14px; justify-content: center;">
+        <a href="/privacidade.html" style="color: #60a5fa; text-decoration: none;">Política de Privacidade</a>
+        <a href="/termos.html" style="color: #60a5fa; text-decoration: none;">Termos de Uso</a>
+      </div>
+    </footer>
 </body>
 </html>
